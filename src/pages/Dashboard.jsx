@@ -18,7 +18,7 @@ import Header from "../components/Header";
 import StatCard from "../components/Statcard";
 import StatusBreakdown from "../components/Statusbreakdown";
 
-const API_URL = "http://localhost:3000/dashboard";
+const API_URL = import.meta.env.VITE_API_URL;
 
 
 const baseMenu = [
@@ -59,7 +59,7 @@ export default function Dashboard() {
     setErrorMsg(null);
 
     try {
-      const res = await fetch(API_URL, {
+      const res = await fetch(`${API_URL}/dashboard`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       const json = await res.json();

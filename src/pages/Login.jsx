@@ -9,29 +9,7 @@ import {
   FiLock,
 } from "react-icons/fi";
 
-/**
- * PERFORMANCE NOTES (what changed vs. the original, same UI/UX/logic):
- * - The two text inputs no longer share one `form` object updated with
- *   `{...form, field: value}` on every keystroke — each field now has its
- *   own state slice, so typing in the password field can't cause the
- *   username input (or anything else reading `form`) to re-render, and
- *   vice versa.
- * - `handleSubmit`, `toggleShowPassword`, and the two `onChange` handlers
- *   are wrapped in `useCallback` so they keep a stable identity across
- *   renders instead of being recreated (and handed to children as new
- *   props) every render.
- * - The in-flight login request is cancelled with `AbortController` if the
- *   component unmounts mid-request (e.g. fast navigation away), avoiding a
- *   "set state on unmounted component" warning and wasted work.
- * - The brand SVG logo is hoisted into its own memoized component so React
- *   never has to re-diff its ~15 static nodes on re-render — it renders
- *   once and is skipped afterward.
- * - Framer Motion `initial`/`animate`/`transition` objects are hoisted to
- *   module scope so they're not reallocated on every render.
- * - `new Date().getFullYear()` for the copyright line is computed once at
- *   module load instead of on every render.
- */
-
+const API_BASE = import.meta.env.VITE_API_URL;
 const LEFT_PANEL_MOTION = {
   initial: { opacity: 0, x: -40 },
   animate: { opacity: 1, x: 0 },
@@ -116,7 +94,7 @@ export default function Login() {
       try {
         setLoading(true);
 
-        const response = await fetch("http://localhost:3000/login", {
+        const response = await fetch(`${API_BASE}/login`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
